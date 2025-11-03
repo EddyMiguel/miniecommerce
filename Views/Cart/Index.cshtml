@@ -1,0 +1,134 @@
+@model List<MiniEcommerce.Models.CartItem>
+
+@{
+   ViewData["Title"] = "Carrito de compras";
+}
+
+<h2>Tu Carrito de Compras</h2>
+
+@if (Model.Any())
+{
+   <div class="alert alert-info">
+      <h4>Tu carrito esta vacio</h4>
+      <p>¡Descubre nuestros productos y agrega algunos!</p>
+      <a href="/products" class="btn btn-primary">Ver productos</a>
+   </div>
+}
+else
+{
+   <div class="row">
+      <div class="col-md-8">
+         <table class="table table-striped">
+            <thead>
+               <tr>
+                  <th>Producto</th>
+                  <th>Precio</th>
+                  <th>Cantidad</th>
+                  <th>Total</th>
+                  <th>Acciones</th>
+               </tr>
+            </thead>
+            <tbody>
+               @foreach (var item in Model)
+               {
+                  <tr id="cart-item-@item.Id">
+                     <td>
+                        <div class="d-flex align-items-center">
+                           <img src="@item.Product.ImageUrl" alt="@item.Product.Name" style="width: 50px; object-fit: cover;" class="me-3">
+                           <div>
+                              <h6 class="mb-0">@item.Product.Name</h6>
+                              <small class="text-muted">@item.Product.Description</small>
+                           </div>
+                        </div>
+                     </td>
+                     <td>$@item.Product.Price</td>
+                     <td>
+                        <div class="input-group" style="width: 120px">
+                           <button class="btn btn-outline-secondary btn-sm" onclick="updateQuantity(@item.Id, @item.Quantity - 1)">-</button>
+                           <input type="number" class="form-control form-control-sm text-center" value="@item.Quantity" min="1" max="@item.Product.Stock" id="quantity-@item.Id" onchange="updateQuantity(@item.Id, this.value)">
+                           <button class="btn btn-outline-secondary btn-sm" onclick="updateQuantity(@item.Quantity + 1)">+</button>
+                        </div>
+                     </td>
+                     <td id="item-total-@item.Id">$@(item.Product.Price * item.Quantity)</td>
+                     <td>
+                        <form method="post" action="/cart/remove/@item.Id" class="d-inline">
+                           <button type="submit" class="btn -btn-danger btn-sm">Eliminar</button>
+                        </form>
+                     </td>
+                  </tr>
+               }
+            </tbody>
+         </table>
+      </div>
+      <div class="col-md-4">
+         <div class="card">
+            <div class="card-body">
+               <h5 class="card-title">Resumen del pedido</h5>
+               <div class="d-flex justify-content-between mb-2">
+                  <span>Subtotal:</span>
+                  <span id="subtotal">$@(Model.Sum(item => item.Product.Price * item.Quantity))</span>
+               </div>
+               <div class="d-flex justify-content-between mb-2">
+                  <span>Envio:</span>
+                  <span>Gratis</span>
+               </div>
+               <hr>
+               <div class="d-flex justify-content-between mb-3">
+                  <strong>Total:</strong>
+                  <strong id="grand-total">$@(Model.Sum(item => item.Product.Price * item.Quantity))</strong>
+               </div>
+               <button class="btn btn-primary w-100" disabled>Proceder al pago (Proximamente)</button>
+               <a href="/products" class="btn btn-outline-secondary w-100 mt-2">Seguir Comprando</a>
+            </div>
+         </div>
+      </div>
+   </div>
+}
+
+@section Scripts {
+   <script>
+      async function updateQuantity(itemId, newQuantity) {
+         if (newQuantity < 1) return;
+
+         try {
+            const response = await fetch(`/cart/update/${itemId}?quantity=${newQuantity}`,
+             {method: 'POST', headers: {
+               'Content-Type': 'application/json',
+            }
+            });
+
+            const result = await response.json();
+
+            if (result.success) {
+               //Actualizar totales en la interfaz
+               document.getElementById(`item-total-${itemId}`).textContent = result.itemTotal;
+               document.getElementById(`subtotal`).textContent = result.grandTotal;
+               document.getElementById(`grand-total`).textContent = result.grandTotal;
+
+               //Actualizar contador del carrito en el navbar
+               updateCartCount(result.cartCount);
+
+               //Actualizar input de catnidad
+               document.getElementById(`quantity-${itemId}`).value = newQuantity;
+            } else {
+               alert(result.message);
+            }
+         } catch (error) {
+            console.error('Error:', error);
+            alert('Error al actualizar la cantidad');
+         }
+      }
+
+      function updateCartCount(count) {
+         const cartBadge = document.getElementById('cart-count-badge');
+         if (cartBadge) {
+            cartBadge.textContent = count;
+            if (count === 0) {
+               cartBadge.style.display = 'none';
+            } else {
+               cartBadge.style.display = 'inline';
+            }
+         }
+      }
+   </script>
+}

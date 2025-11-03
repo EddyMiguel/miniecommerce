@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MiniEcommerce", "MiniEcommerce.csproj", "{2FF8D6BC-9033-49FF-7BBC-D83C73B5436F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{2FF8D6BC-9033-49FF-7BBC-D83C73B5436F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2FF8D6BC-9033-49FF-7BBC-D83C73B5436F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2FF8D6BC-9033-49FF-7BBC-D83C73B5436F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2FF8D6BC-9033-49FF-7BBC-D83C73B5436F}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {D24457B4-C58A-4953-9B85-72083FBB37F5}
+	EndGlobalSection
+EndGlobal

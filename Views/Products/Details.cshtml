@@ -1,0 +1,118 @@
+@model MiniEcommerce.Models.Product
+
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<div class="row">
+    <div class="col-md-6">
+        <img src="@Model.ImageUrl" alt="@Model.Name" class="img-fluid rounded" 
+             style="max-height: 500px; width: 100%; object-fit: cover;">
+    </div>
+    <div class="col-md-6">
+        <h1>@Model.Name</h1>
+        <p class="text-muted">@Model.Description</p>
+        
+        <div class="mb-3">
+            <h3 class="text-primary">$@Model.Price</h3>
+        </div>
+
+        <div class="mb-3">
+            @if (Model.Stock > 0)
+            {
+                <span class="badge bg-success">En stock: @Model.Stock unidades</span>
+            }
+            else
+            {
+                <span class="badge bg-danger">Agotado</span>
+            }
+        </div>
+
+        @if (Model.Stock > 0)
+        {
+            <div class="mb-3">
+                <label for="quantity" class="form-label">Cantidad:</label>
+                <div class="input-group" style="width: 150px;">
+                    <button class="btn btn-outline-secondary" type="button" onclick="decreaseQuantity()">-</button>
+                    <input type="number" class="form-control text-center" id="quantity" value="1" min="1" max="@Model.Stock">
+                    <button class="btn btn-outline-secondary" type="button" onclick="increaseQuantity()">+</button>
+                </div>
+            </div>
+
+            <button class="btn btn-primary btn-lg" onclick="addToCart(@Model.Id)">
+                <i class="fas fa-shopping-cart"></i> Agregar al Carrito
+            </button>
+        }
+        else
+        {
+            <button class="btn btn-secondary btn-lg" disabled>
+                Producto Agotado
+            </button>
+        }
+
+        <div class="mt-4">
+            <a href="/products" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left"></i> Volver a Productos
+            </a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function increaseQuantity() {
+            const quantityInput = document.getElementById('quantity');
+            const max = parseInt(quantityInput.max);
+            const current = parseInt(quantityInput.value);
+            if (current < max) {
+                quantityInput.value = current + 1;
+            }
+        }
+
+        function decreaseQuantity() {
+            const quantityInput = document.getElementById('quantity');
+            const min = parseInt(quantityInput.min);
+            const current = parseInt(quantityInput.value);
+            if (current > min) {
+                quantityInput.value = current - 1;
+            }
+        }
+
+        async function addToCart(productId) {
+            const quantity = parseInt(document.getElementById('quantity').value);
+            
+            try {
+                const response = await fetch(`/cart/add/${productId}?quantity=${quantity}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    alert('Producto agregado al carrito exitosamente');
+                    updateCartCount(result.cartCount);
+                } else {
+                    alert(result.message);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error al agregar el producto al carrito');
+            }
+        }
+
+        function updateCartCount(count) {
+            const cartBadge = document.getElementById('cart-count-badge');
+            if (cartBadge) {
+                cartBadge.textContent = count;
+                if (count === 0) {
+                    cartBadge.style.display = 'none';
+                } else {
+                    cartBadge.style.display = 'inline';
+                }
+            }
+        }
+    </script>
+}

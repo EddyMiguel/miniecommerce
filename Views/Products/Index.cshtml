@@ -1,0 +1,24 @@
+@model List<MiniEcommerce.Models.Product>
+
+@{
+   ViewData["Title"] = "Productos";
+}
+
+<h2>Nuestros Productos</h2>
+
+<div class="row">
+   @foreach (var Product in Model)
+   {
+      <div class="col-md-4 mb-4">
+         <div class="card">
+            <img src="@Product.ImageUrl" class="card-img-top" alt="@Product.Name" style="height: 200px; object-fit: cover;">
+            <div class="card-body">
+            <h5 class="card-title">@Product.Name</h5>
+            <p class="card-text">@Product.Description</p>
+            <p class="card-text">@Product.Price</p>
+            <a href="/products/@Product.Id" class="btn btn-primary">Ver detalles</a>
+            </div>
+         </div>
+      </div>
+   }
+</div>

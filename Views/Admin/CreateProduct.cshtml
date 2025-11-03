@@ -1,0 +1,55 @@
+@model MiniEcommerce.Models.Product
+
+@{
+   ViewData["Title"] = "Crear Producto";
+}
+
+<h2>Crear Nuevo Producto</h2>
+
+<form asp-action="CreateProduct" method="post">
+   <div class="row">
+      <div class="col-md-6">
+         <div class="form-group mb-3">
+            <label asp-for="Name" class="form-label">Nombre del Producto</label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+         </div>
+
+         <div class="form-group mb-3">
+            <label asp-for="Description" class="form-label">Descripcion</label>
+            <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+         </div>
+
+         <div class="form-group mb-3">
+            <label asp-for="Price" class="form-label">Precio</label>
+            <input asp-for="Price" type="number" step="0.01" class="form-control" />
+            <span asp-validation-for="Price" class="text-danger"></span>
+         </div>
+      </div>
+
+      <div class="col-md-6">
+         <div class="form-group mb-3">
+            <label asp-for="Stock" class="form-label">Stock</label>
+            <input asp-for="Stock" type="number" class="form-control" />
+            <span asp-validation-for="Stock" class="text-danger"></span>
+         </div>
+
+         <div class="form-group mb-3">
+            <label asp-for="ImageUrl" class="form-label">Url de la Imagen</label>
+            <input asp-for="ImageUrl" class="form-control" placeholder="https://ejemplo.com/imagen.jpg" />
+            <span asp-validation-for="ImageUrl" class="text-danger"></span>
+         </div>
+
+         <div class="form-group mb-3 form-check">
+            <input asp-for="IsActive" class="form-control-input"/>
+            <label asp-for="IsActive" class="text-danger">Producto Activo</label>
+         </div>
+      </div>
+   </div>
+
+   <div class="form-group">
+      <button type="submit" class="btn btn-success">Crear Producto</button>
+      <a href="/admin/products" class="btn btn-secondary">Cancelar</a>
+   </div>
+</form>

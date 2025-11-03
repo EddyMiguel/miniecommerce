@@ -1,0 +1,53 @@
+@model MiniEcommerce.ViewModels.LoginViewModel
+
+@{
+    ViewData["Title"] = "Iniciar Sesión";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h2 class="card-title text-center">Iniciar Sesión</h2>
+                
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger">
+                        @TempData["Error"]
+                    </div>
+                }
+
+                <form asp-action="Login" method="post">
+                    <div class="form-group mb-3">
+                        <label asp-for="Email" class="form-label">Email</label>
+                        <input asp-for="Email" class="form-control" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="form-group mb-3">
+                        <label asp-for="Password" class="form-label">Contraseña</label>
+                        <input asp-for="Password" type="password" class="form-control" />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Iniciar Sesión</button>
+                </form>
+
+                <div class="text-center mt-3">
+                    <p>¿No tienes cuenta? <a href="/auth/register">Regístrate aquí</a></p>
+                </div>
+
+                <!-- Credenciales de prueba -->
+                <div class="mt-4 p-3 bg-light rounded">
+                    <h6>Credenciales de prueba:</h6>
+                    <p class="mb-1"><strong>Admin:</strong> admin@miniecommerce.com / admin123</p>
+                    <p class="mb-0"><strong>Usuario:</strong> Registrate desde el formulario</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
